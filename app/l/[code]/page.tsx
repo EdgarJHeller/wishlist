@@ -1,8 +1,9 @@
-import { notFound } from "next/navigation";
-import { headers } from "next/headers";
-import { redis } from "@/lib/redis";
-import type { List } from "@/lib/types";
-import { addItem, deleteItem, toggleBought } from "@/app/actions";
+import {notFound} from "next/navigation";
+import {headers} from "next/headers";
+import {redis} from "@/lib/redis";
+import type {List} from "@/lib/types";
+import {addItem, deleteItem, toggleBought} from "@/app/actions";
+import CopyLink from "@/app/CopyLink";
 
 function TrashIcon() {
     return (
@@ -17,10 +18,10 @@ function TrashIcon() {
             strokeLinejoin="round"
             aria-hidden="true"
         >
-            <path d="M3 6h18" />
-            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
-            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-            <path d="M10 11v6M14 11v6" />
+            <path d="M3 6h18"/>
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
         </svg>
     );
 }
@@ -32,8 +33,8 @@ export default async function ListPage({
     params: Promise<{ code: string }>;
     searchParams: Promise<{ key?: string }>;
 }) {
-    const { code } = await params;
-    const { key } = await searchParams;
+    const {code} = await params;
+    const {key} = await searchParams;
 
     const list = await redis.get<List>(`list:${code}`);
     if (!list) notFound();
@@ -64,7 +65,8 @@ export default async function ListPage({
                     {list.items.map((item) => (
                         <li key={item.id}>
                             <form action={toggleBought.bind(null, code, item.id)}>
-                                <button className="icon-btn" aria-label="Als gekauft markieren" title="Als gekauft markieren">
+                                <button className="icon-btn" aria-label="Als gekauft markieren"
+                                        title="Als gekauft markieren">
                                     {item.bought ? "☑" : "☐"}
                                 </button>
                             </form>
@@ -72,7 +74,7 @@ export default async function ListPage({
                             {isOwner && (
                                 <form action={deleteItem.bind(null, code, key!, item.id)}>
                                     <button className="icon-btn danger" aria-label="Löschen" title="Löschen">
-                                        <TrashIcon />
+                                        <TrashIcon/>
                                     </button>
                                 </form>
                             )}
@@ -83,20 +85,22 @@ export default async function ListPage({
                 {isOwner && (
                     <>
                         <form action={addItem.bind(null, code, key!)} className="row">
-                            <input name="text" placeholder="Neuen Wunsch hinzufügen… 🎁" required />
+                            <input name="text" placeholder="Neuen Wunsch hinzufügen… 🎁" required/>
                             <button className="primary">Hinzufügen</button>
                         </form>
 
-                        <p className="hint">
-                            <b>Zum Teilen mit Freunden:</b><br />
-                            {origin}/l/{code}
-                        </p>
-                        <p className="hint">
-                            <b>Dein privater Bearbeiten-Link (nicht weitergeben!):</b><br />
-                            {origin}/l/{code}?key={key}<br />
-                            Nur mit diesem Link kannst du Wünsche hinzufügen oder löschen.
-                            Speichere ihn dir, zum Beispiel als Lesezeichen.
-                        </p>
+                        <section className="share">
+                            <h2>Teilen & speichern</h2>
+                            <CopyLink
+                                label="Zum Teilen mit Freunden:"
+                                url={`${origin}/l/${code}`}
+                            />
+                            <CopyLink
+                                label="Dein privater Bearbeiten-Link (nicht weitergeben!):"
+                                url={`${origin}/l/${code}?key=${key}`}
+                                note="Nur mit diesem Link kannst du Wünsche hinzufügen oder löschen. Speichere ihn dir, zum Beispiel als Lesezeichen."
+                            />
+                        </section>
                     </>
                 )}
             </main>
