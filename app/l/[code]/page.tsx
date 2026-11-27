@@ -1,8 +1,29 @@
-import {notFound} from "next/navigation";
-import {headers} from "next/headers";
-import {redis} from "@/lib/redis";
-import type {List} from "@/lib/types";
-import {addItem, deleteItem, toggleBought} from "@/app/actions";
+import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { redis } from "@/lib/redis";
+import type { List } from "@/lib/types";
+import { addItem, deleteItem, toggleBought } from "@/app/actions";
+
+function TrashIcon() {
+    return (
+        <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M3 6h18" />
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6M14 11v6" />
+        </svg>
+    );
+}
 
 export default async function ListPage({
                                            params,
@@ -11,8 +32,8 @@ export default async function ListPage({
     params: Promise<{ code: string }>;
     searchParams: Promise<{ key?: string }>;
 }) {
-    const {code} = await params;
-    const {key} = await searchParams;
+    const { code } = await params;
+    const { key } = await searchParams;
 
     const list = await redis.get<List>(`list:${code}`);
     if (!list) notFound();
@@ -26,18 +47,33 @@ export default async function ListPage({
             <main>
                 <h1>{list.theme === "christmas" ? "🎄" : "🎂"} {list.title}</h1>
 
+                {!isOwner && (
+                    <p className="intro">
+                        Hak einen Wunsch ab, wenn du ihn schenken möchtest. So sehen alle anderen,
+                        dass er schon vergeben ist.
+                    </p>
+                )}
+
+                {list.items.length === 0 && (
+                    <p className="empty">
+                        {isOwner ? "Noch keine Wünsche. Trag unten den ersten ein." : "Hier ist noch nichts eingetragen."}
+                    </p>
+                )}
+
                 <ul className="items">
                     {list.items.map((item) => (
                         <li key={item.id}>
                             <form action={toggleBought.bind(null, code, item.id)}>
-                                <button className="icon-btn" aria-label="Toggle bought">
+                                <button className="icon-btn" aria-label="Als gekauft markieren" title="Als gekauft markieren">
                                     {item.bought ? "☑" : "☐"}
                                 </button>
                             </form>
                             <span className={item.bought ? "done" : ""}>{item.text}</span>
                             {isOwner && (
                                 <form action={deleteItem.bind(null, code, key!, item.id)}>
-                                    <button className="icon-btn" aria-label="Delete">🗑</button>
+                                    <button className="icon-btn danger" aria-label="Löschen" title="Löschen">
+                                        <TrashIcon />
+                                    </button>
                                 </form>
                             )}
                         </li>
@@ -47,17 +83,19 @@ export default async function ListPage({
                 {isOwner && (
                     <>
                         <form action={addItem.bind(null, code, key!)} className="row">
-                            <input name="text" placeholder="Add a wish… 🎁" required/>
-                            <button className="primary">Add</button>
+                            <input name="text" placeholder="Neuen Wunsch hinzufügen… 🎁" required />
+                            <button className="primary">Hinzufügen</button>
                         </form>
 
                         <p className="hint">
-                            <b>Share with friends:</b><br/>
+                            <b>Zum Teilen mit Freunden:</b><br />
                             {origin}/l/{code}
                         </p>
                         <p className="hint">
-                            <b>Your private edit link (keep it secret!):</b><br/>
-                            {origin}/l/{code}?key={key}
+                            <b>Dein privater Bearbeiten-Link (nicht weitergeben!):</b><br />
+                            {origin}/l/{code}?key={key}<br />
+                            Nur mit diesem Link kannst du Wünsche hinzufügen oder löschen.
+                            Speichere ihn dir, zum Beispiel als Lesezeichen.
                         </p>
                     </>
                 )}

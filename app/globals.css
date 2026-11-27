@@ -136,3 +136,39 @@ button.primary {
     opacity: 0.8;
     word-break: break-all;
 }
+
+.icon-btn svg {
+    display: block;
+}
+
+.icon-btn.danger {
+    opacity: 0.6;
+}
+
+.icon-btn.danger:hover {
+    opacity: 1;
+    color: #e05a4f;
+}
+
+.intro {
+    margin: 0 0 24px;
+    opacity: 0.85;
+}
+
+.steps {
+    padding-left: 20px;
+    margin: 32px 0 0;
+    opacity: 0.85;
+}
+
+.steps li {
+    margin-bottom: 6px;
+}
+
+.empty {
+    opacity: 0.7;
+}
+
+a {
+    color: inherit;
+}

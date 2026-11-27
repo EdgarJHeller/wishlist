@@ -9,7 +9,7 @@ import type { List } from "@/lib/types";
 const code = (bytes: number) => randomBytes(bytes).toString("base64url");
 
 export async function createList(formData: FormData) {
-    const title = String(formData.get("title") || "").trim() || "My wish list";
+    const title = String(formData.get("title") || "").trim() || "Meine Wunschliste";
     const theme = formData.get("theme") === "christmas" ? "christmas" : "birthday";
     const id = code(5);
     const editKey = code(12);
