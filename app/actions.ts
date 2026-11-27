@@ -15,12 +15,12 @@ export async function createList(formData: FormData) {
     const editKey = code(12);
     const list: List = { title, theme, editKey, items: [] };
     await redis.set(`list:${id}`, list);
-    redirect(`/l/${id}?key=${editKey}`);
+    redirect(`/${id}?key=${editKey}`);
 }
 
 export async function openList(formData: FormData) {
     const id = String(formData.get("code") || "").trim();
-    if (id) redirect(`/l/${id}`);
+    if (id) redirect(`/${id}`);
 }
 
 export async function addItem(id: string, key: string, formData: FormData) {
@@ -29,7 +29,7 @@ export async function addItem(id: string, key: string, formData: FormData) {
     if (!list || list.editKey !== key || !text) return;
     list.items.push({ id: randomUUID(), text, bought: false });
     await redis.set(`list:${id}`, list);
-    revalidatePath(`/l/${id}`);
+    revalidatePath(`/${id}`);
 }
 
 export async function deleteItem(id: string, key: string, itemId: string) {
@@ -37,7 +37,7 @@ export async function deleteItem(id: string, key: string, itemId: string) {
     if (!list || list.editKey !== key) return;
     list.items = list.items.filter((i) => i.id !== itemId);
     await redis.set(`list:${id}`, list);
-    revalidatePath(`/l/${id}`);
+    revalidatePath(`/${id}`);
 }
 
 export async function toggleBought(id: string, itemId: string) {
@@ -46,5 +46,5 @@ export async function toggleBought(id: string, itemId: string) {
     const item = list.items.find((i) => i.id === itemId);
     if (item) item.bought = !item.bought;
     await redis.set(`list:${id}`, list);
-    revalidatePath(`/l/${id}`);
+    revalidatePath(`/${id}`);
 }

@@ -93,11 +93,11 @@ export default async function ListPage({
                             <h2>Teilen & speichern</h2>
                             <CopyLink
                                 label="Zum Teilen mit Freunden:"
-                                url={`${origin}/l/${code}`}
+                                url={`${origin}/${code}`}
                             />
                             <CopyLink
                                 label="Dein privater Bearbeiten-Link (nicht weitergeben!):"
-                                url={`${origin}/l/${code}?key=${key}`}
+                                url={`${origin}/${code}?key=${key}`}
                                 note="Nur mit diesem Link kannst du Wünsche hinzufügen oder löschen. Speichere ihn dir, zum Beispiel als Lesezeichen."
                             />
                         </section>
