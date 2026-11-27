@@ -24,3 +24,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.birthday  { background: #fff4e6; color: #7a3e00; }
+.christmas { background: #0b3d2e; color: #fff; }
+.christmas input, .birthday input { padding: 6px; }
