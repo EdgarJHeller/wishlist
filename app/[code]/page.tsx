@@ -4,6 +4,7 @@ import {redis} from "@/lib/redis";
 import type {List} from "@/lib/types";
 import {addItem, deleteItem, toggleBought} from "@/app/actions";
 import CopyLink from "@/app/CopyLink";
+import Link from "next/link";
 
 function TrashIcon() {
     return (
@@ -102,6 +103,12 @@ export default async function ListPage({
                             />
                         </section>
                     </>
+                )}
+                {!isOwner && (
+                    <footer className="cta">
+                        <p>Du möchtest dir auch etwas wünschen?</p>
+                        <Link href="/">Erstelle deine eigene Wunschliste!</Link>
+                    </footer>
                 )}
             </main>
         </div>
