@@ -48,6 +48,11 @@ export default async function ListPage({
         <div className={`page ${list.theme}`}>
             <main>
                 <h1>{list.theme === "christmas" ? "🎄" : "🎂"} {list.title}</h1>
+                {isOwner && (
+                    <p className="intro">
+                        Du siehst nicht, was schon geschenkt wurde. Das bleibt eine Überraschung. 🎁
+                    </p>
+                )}
 
                 {!isOwner && (
                     <p className="intro">
@@ -65,13 +70,15 @@ export default async function ListPage({
                 <ul className="items">
                     {list.items.map((item) => (
                         <li key={item.id}>
-                            <form action={toggleBought.bind(null, code, item.id)}>
-                                <button className="icon-btn" aria-label="Als gekauft markieren"
-                                        title="Als gekauft markieren">
-                                    {item.bought ? "☑" : "☐"}
-                                </button>
-                            </form>
-                            <span className={item.bought ? "done" : ""}>{item.text}</span>
+                            {!isOwner && (
+                                <form action={toggleBought.bind(null, code, item.id)}>
+                                    <button className="icon-btn" aria-label="Als gekauft markieren"
+                                            title="Als gekauft markieren">
+                                        {item.bought ? "☑" : "☐"}
+                                    </button>
+                                </form>
+                            )}
+                            <span className={!isOwner && item.bought ? "done" : ""}>{item.text}</span>
                             {isOwner && (
                                 <form action={deleteItem.bind(null, code, key!, item.id)}>
                                     <button className="icon-btn danger" aria-label="Löschen" title="Löschen">
