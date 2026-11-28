@@ -99,7 +99,7 @@ export default async function ListPage({
                         </form>
 
                         <section className="share">
-                            <h2>Teilen & speichern</h2>
+                            <h2>Teilen &amp; speichern</h2>
                             <CopyLink
                                 label="Zum Teilen mit Freunden:"
                                 url={`${origin}/${code}`}
@@ -109,6 +109,9 @@ export default async function ListPage({
                                 url={`${origin}/${code}?key=${key}`}
                                 note="Nur mit diesem Link kannst du Wünsche hinzufügen oder löschen. Speichere ihn dir, zum Beispiel als Lesezeichen."
                             />
+                            <p className="share-note">
+                                Die Liste wird nach 3 Monaten ohne Änderung automatisch gelöscht.
+                            </p>
                         </section>
                     </>
                 )}

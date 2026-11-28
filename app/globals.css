@@ -181,17 +181,25 @@ button.primary {
     margin-top: 56px;
     padding-top: 24px;
     border-top: 1px solid var(--line);
+
+    h2 {
+        margin: 0 0 16px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+        opacity: 0.6;
+    }
+
+    .share-note {
+        margin: 0;
+        font-size: 0.8rem;
+        text-align: center;
+        opacity: 0.6;
+    }
 }
 
-.share h2 {
-    margin: 0 0 16px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-align: center;
-    opacity: 0.6;
-}
 
 .hint {
     margin-bottom: 20px;

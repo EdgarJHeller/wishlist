@@ -33,8 +33,10 @@ export default function Datenschutz() {
                     Bitte trage keine sensiblen personenbezogenen Daten ein (zum Beispiel
                     Gesundheitsdaten) und keine vollständigen Namen oder Adressen anderer
                     Personen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
-                    Interesse am Betrieb des Dienstes). Die Listen bleiben gespeichert,
-                    bis sie auf Anfrage gelöscht werden.
+                    Interesse am Betrieb des Dienstes). Eine Liste wird automatisch gelöscht,
+                    wenn sie 90 Tage (etwa 3 Monate) nicht geändert wurde. Jede Änderung, zum
+                    Beispiel ein neuer Wunsch oder ein Haken, verlängert die Frist erneut.
+                    Auf Anfrage löschen wir eine Liste auch früher.
                 </p>
 
                 <h2>4. Hosting und Server-Logfiles</h2>
