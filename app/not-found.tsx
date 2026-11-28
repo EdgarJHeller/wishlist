@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Footer from "@/app/Footer";
 
 export default function NotFound() {
     return (
@@ -9,6 +10,8 @@ export default function NotFound() {
                     Diesen Code gibt es nicht. Prüfe, ob der Link vollständig kopiert wurde.
                 </p>
                 <Link href="/">Zur Startseite</Link>
+
+                <Footer/>
             </main>
         </div>
     );

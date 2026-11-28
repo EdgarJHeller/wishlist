@@ -1,4 +1,5 @@
-import { createList, openList } from "./actions";
+import {createList, openList} from "./actions";
+import Footer from "@/app/Footer";
 
 export default function Home() {
     return (
@@ -11,10 +12,10 @@ export default function Home() {
                 </p>
 
                 <form action={createList} className="stack">
-                    <input name="title" placeholder="Titel, z. B. Geburtstag 2027 (optional)" />
+                    <input name="title" placeholder="Titel, z. B. Geburtstag 2027 (optional)"/>
                     <div className="row">
-                        <label><input type="radio" name="theme" value="birthday" defaultChecked /> 🎂 Geburtstag</label>
-                        <label><input type="radio" name="theme" value="christmas" /> 🎄 Weihnachten</label>
+                        <label><input type="radio" name="theme" value="birthday" defaultChecked/> 🎂 Geburtstag</label>
+                        <label><input type="radio" name="theme" value="christmas"/> 🎄 Weihnachten</label>
                     </div>
                     <button className="primary">Wunschliste erstellen</button>
                 </form>
@@ -25,12 +26,14 @@ export default function Home() {
                     <li>Freunde haken ab, was sie schenken wollen.</li>
                 </ol>
 
-                <hr />
+                <hr/>
 
                 <form action={openList} className="row">
-                    <input name="code" placeholder="Du hast einen Code?" />
+                    <input name="code" placeholder="Du hast einen Code?"/>
                     <button>Öffnen</button>
                 </form>
+
+                <Footer/>
             </main>
         </div>
     );

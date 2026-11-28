@@ -5,6 +5,7 @@ import type {List} from "@/lib/types";
 import {addItem, deleteItem, toggleBought} from "@/app/actions";
 import CopyLink from "@/app/CopyLink";
 import Link from "next/link";
+import Footer from "@/app/Footer";
 
 function TrashIcon() {
     return (
@@ -118,6 +119,8 @@ export default async function ListPage({
                     </footer>
                 )}
             </main>
+
+            <Footer/>
         </div>
     );
 }
