@@ -1,12 +1,11 @@
 import {notFound} from "next/navigation";
 import {headers} from "next/headers";
-import {redis} from "@/lib/redis";
-import type {List} from "@/lib/types";
 import {addItem, deleteItem, toggleBought, updateTitle} from "@/app/actions";
 import CopyLink from "@/app/CopyLink";
 import Link from "next/link";
 import Footer from "@/app/Footer";
 import EditableTitle from "@/app/EditableTitle";
+import {getList} from "@/lib/lists";
 
 function TrashIcon() {
     return (
@@ -39,7 +38,7 @@ export default async function ListPage({
     const {code} = await params;
     const {key} = await searchParams;
 
-    const list = await redis.get<List>(`list:${code}`);
+    const list = await getList(code);
     if (!list) notFound();
     const isOwner = key === list.editKey;
 
