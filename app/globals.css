@@ -108,6 +108,21 @@ button.primary {
     color: var(--bg);
 }
 
+/*button:focus-visible {*/
+/*    outline: 2px solid var(--fg);*/
+/*    outline-offset: 2px;*/
+/*}*/
+
+a {
+    border-radius: var(--radius);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+
 /* ---------- Text blocks ---------- */
 .intro,
 .steps {
@@ -182,22 +197,23 @@ button.primary {
     padding-top: 24px;
     border-top: 1px solid var(--line);
 
-    h2 {
-        margin: 0 0 16px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-align: center;
-        opacity: 0.6;
-    }
+}
 
-    .share-note {
-        margin: 0;
-        font-size: 0.8rem;
-        text-align: center;
-        opacity: 0.6;
-    }
+.share h2 {
+    margin: 0 0 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0.6;
+}
+
+.share .share-note {
+    margin: 0;
+    font-size: 0.8rem;
+    text-align: center;
+    opacity: 0.6;
 }
 
 
