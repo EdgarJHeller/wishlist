@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import {useRef, useState} from "react";
 
 export default function EditableTitle({
                                           emoji,
@@ -26,7 +26,7 @@ export default function EditableTitle({
     if (!editing) {
         return (
             <h1>
-                {emoji}{" "}
+                {emoji}&nbsp;
                 <button
                     type="button"
                     className="title-btn"
@@ -36,9 +36,8 @@ export default function EditableTitle({
                         setEditing(true);
                     }}
                 >
-                    {current}
+                    {current}&nbsp;<span className="title-hint" aria-hidden="true">✏️</span>
                 </button>
-                <span className="title-hint" aria-hidden="true"> ✏️</span>
             </h1>
         );
     }
