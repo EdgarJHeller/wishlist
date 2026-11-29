@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wunschliste
 
-## Getting Started
+A minimalist wish list app. Create a list, share the link with friends and family, and they tick off what they plan to give, so nobody gives the same gift twice. The interface is in German.
 
-First, run the development server:
+## How it works
+
+- **Create a list** with a title and a theme (birthday or Christmas). No accounts.
+- Every list has two links:
+  - a **public link** (`/<code>`) to view the list and tick items
+  - a **private edit link** (`/<code>?key=<key>`) to rename the list and add or delete wishes
+- The owner does not see which items were ticked, so gifts stay a surprise.
+- Lists are deleted automatically after 90 days without changes.
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router, server actions)
+- [Upstash Redis](https://upstash.com) (each list is one JSON value)
+- Deployed on [Vercel](https://vercel.com)
+
+## Run it yourself
+
+1. Create a free Upstash Redis database.
+2. Copy `.env.example` to `.env.local` and fill in the values.
+3. Install and start:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For deployment, import the repo on Vercel and set the same variables there.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `UPSTASH_REDIS_REST_URL` | Upstash REST URL |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash REST token |
+| `IMPRESSUM_NAME`, `IMPRESSUM_STREET`, `IMPRESSUM_CITY`, `IMPRESSUM_EMAIL` | Provider details shown on the Impressum and privacy pages |
 
-## Learn More
+The legal pages (Impressum, Datenschutz) are German templates written for one specific setup. If you run your own instance, adapt them to your situation and have them checked.
 
-To learn more about Next.js, take a look at the following resources:
+## Credits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The gift icon is from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/app/Footer";
+import {legal} from "@/lib/legal";
 
 export const metadata = {title: "Datenschutz – Wunschliste"};
 
@@ -11,8 +12,8 @@ export default function Datenschutz() {
 
                 <h2>1. Verantwortlicher</h2>
                 <p>
-                    Hauke Heller, Bogenstraße 13, 20144 Hamburg<br/>
-                    E-Mail: hello@hejh.me
+                    {legal.name}, {legal.street}, {legal.city}<br />
+                    E-Mail: {legal.email}
                 </p>
 
                 <h2>2. Worum es geht</h2>

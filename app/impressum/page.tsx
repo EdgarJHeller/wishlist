@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/app/Footer";
+import {legal} from "@/lib/legal";
 
 export const metadata = {title: "Impressum – Wunschliste"};
 
@@ -11,13 +12,13 @@ export default function Impressum() {
 
                 <h2>Angaben gemäß § 5 DDG</h2>
                 <p>
-                    Hauke Heller<br/>
-                    Bogenstraße 13<br/>
-                    20144 Hamburg
+                    {legal.name}<br/>
+                    {legal.street}<br/>
+                    {legal.city}
                 </p>
 
                 <h2>Kontakt</h2>
-                <p>E-Mail: hello@hejh.me</p>
+                <p>E-Mail: {legal.email}</p>
 
                 <h2>Hinweis</h2>
                 <p>
