@@ -279,3 +279,37 @@ button.primary {
 .legal p {
     margin: 0 0 12px;
 }
+
+/* ---------- Editable title (owner) ---------- */
+h1 .title-btn {
+    all: unset;
+    cursor: text;
+    border-bottom: 1px dashed transparent;
+}
+
+h1 .title-btn:hover,
+h1 .title-btn:focus-visible {
+    border-bottom-color: color-mix(in srgb, var(--fg) 40%, transparent);
+}
+
+.title-hint {
+    font-size: 0.6em;
+    opacity: 0.4;
+}
+
+.title-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+h1 input.title-input {
+    padding: 0 4px;
+    font: inherit;
+    text-align: center;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--fg);
+    border-radius: 0;
+}

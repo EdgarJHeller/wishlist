@@ -2,10 +2,11 @@ import {notFound} from "next/navigation";
 import {headers} from "next/headers";
 import {redis} from "@/lib/redis";
 import type {List} from "@/lib/types";
-import {addItem, deleteItem, toggleBought} from "@/app/actions";
+import {addItem, deleteItem, toggleBought, updateTitle} from "@/app/actions";
 import CopyLink from "@/app/CopyLink";
 import Link from "next/link";
 import Footer from "@/app/Footer";
+import EditableTitle from "@/app/EditableTitle";
 
 function TrashIcon() {
     return (
@@ -48,7 +49,16 @@ export default async function ListPage({
     return (
         <div className={`page ${list.theme}`}>
             <main>
-                <h1>{list.theme === "christmas" ? "🎄" : "🎂"} {list.title}</h1>
+                {isOwner ? (
+                    <EditableTitle
+                        key={list.title}
+                        emoji={list.theme === "christmas" ? "🎄" : "🎂"}
+                        title={list.title}
+                        action={updateTitle.bind(null, code, key!)}
+                    />
+                ) : (
+                    <h1>{list.theme === "christmas" ? "🎄" : "🎂"} {list.title}</h1>
+                )}
                 {isOwner && (
                     <p className="intro">
                         Du siehst nicht, was schon geschenkt wurde. Das bleibt eine Überraschung. 🎁

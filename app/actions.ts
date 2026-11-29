@@ -49,3 +49,12 @@ export async function toggleBought(id: string, itemId: string) {
     await redis.set(`list:${id}`, list, { ex: TTL });
     revalidatePath(`/${id}`);
 }
+
+export async function updateTitle(id: string, key: string, formData: FormData) {
+    const list = await redis.get<List>(`list:${id}`);
+    const title = String(formData.get("title") || "").trim().slice(0, 100);
+    if (!list || list.editKey !== key || !title) return;
+    list.title = title;
+    await redis.set(`list:${id}`, list, { ex: TTL });
+    revalidatePath(`/${id}`);
+}
